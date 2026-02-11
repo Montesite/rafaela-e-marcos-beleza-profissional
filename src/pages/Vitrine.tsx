@@ -13,11 +13,11 @@ const Vitrine = () => {
   return (
     <div className="h-screen overflow-hidden">
       <Header />
-      <main className="pt-20" style={{ height: "calc(100vh)" }}>
+      <main className="pt-14 sm:pt-16 md:pt-[72px] lg:pt-20" style={{ height: "calc(100vh)" }}>
         <iframe
           src="https://rafaelaemarcoscosmesticos.egestor.com.br/vitrine/"
           className="w-full border-none"
-          style={{ height: "calc(100vh - 80px)" }}
+          style={{ height: "calc(100vh - 56px)", }}
           title="Demonstração de Vitrine"
         />
       </main>
