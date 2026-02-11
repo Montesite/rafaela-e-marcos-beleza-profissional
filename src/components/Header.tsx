@@ -28,11 +28,7 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/95 backdrop-blur-md shadow-elegant"
-          : "bg-transparent"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 bg-background shadow-elegant`}
     >
       <div className="container mx-auto flex items-center justify-between py-3 px-4">
         <a href="#inicio" onClick={(e) => handleClick(e, "#inicio")}>
@@ -46,11 +42,7 @@ const Header = () => {
               key={link.href}
               href={link.href}
               onClick={(e) => handleClick(e, link.href)}
-              className={`text-sm font-body font-medium tracking-wide transition-colors ${
-                scrolled
-                  ? "text-foreground hover:text-primary"
-                  : "text-foreground/80 hover:text-primary"
-              }`}
+              className="text-sm font-body font-medium tracking-wide transition-colors text-foreground hover:text-primary"
             >
               {link.label}
             </a>
