@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import productsImg from "@/assets/products-img.jpg";
 import { Scissors, SprayCan, Palette, ShoppingBag, ExternalLink } from "lucide-react";
 
@@ -22,25 +23,32 @@ const categories = [
 
 const ProductsSection = () => {
   const navigate = useNavigate();
+  const { ref: contentRef, isVisible: contentVisible } = useScrollReveal();
+  const { ref: imgRef, isVisible: imgVisible } = useScrollReveal();
+  const { ref: vitrineRef, isVisible: vitrineVisible } = useScrollReveal();
 
   return (
     <section id="produtos" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div>
-            <span className="text-sm font-body font-bold tracking-widest text-accent uppercase mb-2 block">
+          <div ref={contentRef}>
+            <span className={`text-sm font-body font-bold tracking-widest text-accent uppercase mb-2 block transition-all duration-700 ${contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
               O que oferecemos
             </span>
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
+            <h2 className={`text-3xl md:text-4xl font-heading font-bold text-foreground mb-6 transition-all duration-700 delay-100 ${contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
               Nossos produtos
             </h2>
-            <p className="text-muted-foreground font-body leading-relaxed mb-8">
+            <p className={`text-muted-foreground font-body leading-relaxed mb-8 transition-all duration-700 delay-200 ${contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
               Trabalhamos com produtos físicos de beleza na área capilar, equipamentos e acessórios para salões de beleza e barbearias. Tudo selecionado com rigor para garantir a melhor performance.
             </p>
             <div className="space-y-6">
-              {categories.map((cat) => (
-                <div key={cat.title} className="flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+              {categories.map((cat, i) => (
+                <div
+                  key={cat.title}
+                  className={`flex gap-4 transition-all duration-600 hover:translate-x-2 ${contentVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"}`}
+                  style={{ transitionDelay: contentVisible ? `${300 + i * 150}ms` : "0ms" }}
+                >
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                     <cat.icon className="w-6 h-6 text-primary" />
                   </div>
                   <div>
@@ -52,20 +60,20 @@ const ProductsSection = () => {
             </div>
           </div>
 
-          <div className="relative">
-            <div className="overflow-hidden rounded-2xl shadow-elegant">
+          <div ref={imgRef} className={`relative transition-all duration-1000 delay-200 ${imgVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"}`}>
+            <div className="overflow-hidden rounded-2xl shadow-elegant group">
               <img
                 src={productsImg}
                 alt="Linha de produtos profissionais Rafaela e Marcos Cosméticos"
-                className="w-full h-[400px] md:h-[500px] object-cover"
+                className="w-full h-[400px] md:h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
-            <div className="absolute -bottom-6 -left-6 w-32 h-32 rounded-2xl bg-primary/10 -z-10" />
+            <div className={`absolute -bottom-6 -left-6 w-32 h-32 rounded-2xl bg-primary/10 -z-10 ${imgVisible ? "animate-float" : ""}`} />
           </div>
         </div>
 
         {/* Vitrine Section */}
-        <div className="mt-20 pt-16 border-t border-border">
+        <div ref={vitrineRef} className={`mt-20 pt-16 border-t border-border transition-all duration-800 ${vitrineVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <div className="text-center mb-10">
             <span className="text-sm font-body font-bold tracking-widest text-accent uppercase mb-2 block">
               Confira online
@@ -80,7 +88,7 @@ const ProductsSection = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               onClick={() => navigate("/vitrine")}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accent-foreground font-body font-bold rounded-lg hover:bg-accent/90 transition-all duration-300 shadow-lg"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accent-foreground font-body font-bold rounded-lg hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg"
             >
               <ShoppingBag className="w-5 h-5" />
               Acessar Vitrine
@@ -89,7 +97,7 @@ const ProductsSection = () => {
               href="https://rafaelaemarcoscosmesticos.egestor.com.br/vitrine/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary/30 text-primary font-body font-bold rounded-lg hover:bg-primary/5 transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary/30 text-primary font-body font-bold rounded-lg hover:bg-primary/5 hover:scale-105 transition-all duration-300"
             >
               <ExternalLink className="w-5 h-5" />
               Abrir em nova aba
