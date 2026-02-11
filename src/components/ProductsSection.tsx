@@ -1,5 +1,6 @@
+import { useNavigate } from "react-router-dom";
 import productsImg from "@/assets/products-img.jpg";
-import { Scissors, SprayCan, Palette } from "lucide-react";
+import { Scissors, SprayCan, Palette, ShoppingBag, ExternalLink } from "lucide-react";
 
 const categories = [
   {
@@ -20,6 +21,8 @@ const categories = [
 ];
 
 const ProductsSection = () => {
+  const navigate = useNavigate();
+
   return (
     <section id="produtos" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4">
@@ -58,6 +61,39 @@ const ProductsSection = () => {
               />
             </div>
             <div className="absolute -bottom-6 -left-6 w-32 h-32 rounded-2xl bg-primary/10 -z-10" />
+          </div>
+        </div>
+
+        {/* Vitrine Section */}
+        <div className="mt-20 pt-16 border-t border-border">
+          <div className="text-center mb-10">
+            <span className="text-sm font-body font-bold tracking-widest text-accent uppercase mb-2 block">
+              Confira online
+            </span>
+            <h3 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">
+              Nossa Vitrine Virtual
+            </h3>
+            <p className="text-muted-foreground font-body max-w-2xl mx-auto">
+              Explore nosso catálogo completo de produtos diretamente pela nossa vitrine online. Veja preços, disponibilidade e faça seu pedido.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              onClick={() => navigate("/vitrine")}
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accent-foreground font-body font-bold rounded-lg hover:bg-accent/90 transition-all duration-300 shadow-lg"
+            >
+              <ShoppingBag className="w-5 h-5" />
+              Acessar Vitrine
+            </button>
+            <a
+              href="https://rafaelaemarcoscosmesticos.egestor.com.br/vitrine/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary/30 text-primary font-body font-bold rounded-lg hover:bg-primary/5 transition-all duration-300"
+            >
+              <ExternalLink className="w-5 h-5" />
+              Abrir em nova aba
+            </a>
           </div>
         </div>
       </div>

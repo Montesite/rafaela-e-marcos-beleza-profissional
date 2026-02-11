@@ -1,17 +1,22 @@
 import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
 const navLinks = [
-{ href: "#inicio", label: "Início" },
-{ href: "#sobre", label: "Sobre" },
-{ href: "#valores", label: "Valores" },
-{ href: "#produtos", label: "Produtos" },
-{ href: "#contato", label: "Contato" }];
+  { href: "#inicio", label: "Início" },
+  { href: "#sobre", label: "Sobre" },
+  { href: "#valores", label: "Valores" },
+  { href: "#produtos", label: "Produtos" },
+  { href: "#contato", label: "Contato" },
+];
 
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -22,8 +27,16 @@ const Header = () => {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (!isHome) {
+      navigate("/");
+      setTimeout(() => {
+        const el = document.querySelector(href);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 300);
+    } else {
+      const el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -43,10 +56,16 @@ const Header = () => {
             href={link.href}
             onClick={(e) => handleClick(e, link.href)}
             className="text-sm font-body font-medium tracking-wide transition-colors text-foreground hover:text-primary">
-
               {link.label}
             </a>
           )}
+          <a
+            href="/vitrine"
+            onClick={(e) => { e.preventDefault(); setMobileOpen(false); navigate("/vitrine"); }}
+            className="inline-flex items-center justify-center px-5 py-2 bg-accent text-accent-foreground text-sm font-body font-bold rounded-lg hover:bg-accent/90 transition-all duration-300"
+          >
+            Vitrine
+          </a>
         </nav>
 
         {/* Mobile toggle */}
@@ -70,10 +89,16 @@ const Header = () => {
           href={link.href}
           onClick={(e) => handleClick(e, link.href)}
           className="block py-3 text-foreground hover:text-primary font-medium transition-colors">
-
               {link.label}
             </a>
         )}
+          <a
+            href="/vitrine"
+            onClick={(e) => { e.preventDefault(); setMobileOpen(false); navigate("/vitrine"); }}
+            className="block py-3 text-accent font-bold transition-colors hover:text-accent/80"
+          >
+            🛍️ Vitrine
+          </a>
         </nav>
       }
     </header>);
