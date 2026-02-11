@@ -120,6 +120,20 @@ export default {
           "0%, 100%": { boxShadow: "0 0 8px 2px hsla(142, 70%, 45%, 0.4)" },
           "50%": { boxShadow: "0 0 20px 6px hsla(142, 70%, 45%, 0.6)" },
         },
+        "particle-float": {
+          "0%": { transform: "translateY(0) rotate(0deg)", opacity: "0" },
+          "10%": { opacity: "1" },
+          "90%": { opacity: "1" },
+          "100%": { transform: "translateY(-100vh) rotate(720deg)", opacity: "0" },
+        },
+        "slow-zoom": {
+          "0%": { transform: "scale(1)" },
+          "100%": { transform: "scale(1.1)" },
+        },
+        "border-glow": {
+          "0%, 100%": { borderColor: "hsla(0, 55%, 42%, 0.3)" },
+          "50%": { borderColor: "hsla(38, 75%, 52%, 0.6)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -131,6 +145,8 @@ export default {
         "float": "float 3s ease-in-out infinite",
         "shimmer": "shimmer 2s linear infinite",
         "pulse-glow": "pulse-glow 2s ease-in-out infinite",
+        "slow-zoom": "slow-zoom 20s ease-in-out infinite alternate",
+        "border-glow": "border-glow 3s ease-in-out infinite",
       },
     },
   },

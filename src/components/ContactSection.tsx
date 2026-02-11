@@ -1,5 +1,6 @@
 import { Mail, MapPin, Clock, Instagram } from "lucide-react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import FloatingParticles from "@/components/FloatingParticles";
 import contactBg from "@/assets/contact-bg.jpg";
 
 const contactCards = [
@@ -55,14 +56,18 @@ const ContactSection = () => {
       >
         <div className="absolute inset-0 bg-foreground/80" />
       </div>
+
+      <FloatingParticles count={10} color="hsla(38, 75%, 52%, 0.3)" />
+
       <div className="relative z-10 container mx-auto px-4 sm:px-6">
         <div ref={headerRef} className={`text-center mb-10 sm:mb-12 md:mb-16 transition-all duration-800 ${headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <span className="text-xs sm:text-sm font-body font-bold tracking-widest text-accent uppercase mb-2 block">
             Fale conosco
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-heading font-bold text-primary-foreground mb-3 sm:mb-4">
+          <h2 className={`text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-heading font-bold text-primary-foreground mb-2 line-grow ${headerVisible ? "visible" : ""}`}>
             Entre em contato
           </h2>
+          <div className="mb-3 sm:mb-4" />
           <p className="text-sm sm:text-base text-primary-foreground/75 font-body max-w-xl mx-auto">
             Estamos prontos para atender você e oferecer os melhores produtos para o seu salão.
           </p>
@@ -72,10 +77,10 @@ const ContactSection = () => {
           {contactCards.map((card, i) => (
             <div
               key={card.title}
-              className={`bg-background rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 text-center shadow-elegant border border-border hover:-translate-y-2 hover:shadow-xl transition-all duration-500 group ${cardsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+              className={`bg-background rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 text-center shadow-elegant border border-border tilt-card hover:shadow-xl transition-all duration-500 group ${cardsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
               style={{ transitionDelay: cardsVisible ? `${i * 120}ms` : "0ms" }}
             >
-              <div className="w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
+              <div className="w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:bg-primary/20 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
                 <card.icon className="w-4 sm:w-5 h-4 sm:h-5 text-primary" />
               </div>
               <h3 className="text-sm sm:text-base font-heading font-semibold text-foreground mb-1 sm:mb-2">{card.title}</h3>

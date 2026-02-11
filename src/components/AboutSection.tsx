@@ -1,21 +1,26 @@
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import { useCountUp } from "@/hooks/use-count-up";
 import aboutImg from "@/assets/about-img.jpg";
 
 const AboutSection = () => {
   const { ref: sectionRef, isVisible } = useScrollReveal();
   const { ref: statsRef, isVisible: statsVisible } = useScrollReveal({ threshold: 0.3 });
+  const years = useCountUp(10, statsVisible, 1500, "+");
+  const focus = useCountUp(100, statsVisible, 2000, "%");
 
   return (
     <section id="sobre" className="py-14 sm:py-16 md:py-20 lg:py-28 bg-background">
       <div ref={sectionRef} className="container mx-auto px-4 sm:px-6">
         <div className="grid md:grid-cols-2 gap-8 sm:gap-10 md:gap-12 lg:gap-20 items-center">
           <div className={`relative transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
-            <div className="overflow-hidden rounded-xl sm:rounded-2xl shadow-elegant group">
+            <div className="overflow-hidden rounded-xl sm:rounded-2xl shadow-elegant group relative">
               <img
                 src={aboutImg}
                 alt="Profissional em salão de beleza utilizando produtos Rafaela e Marcos Cosméticos"
                 className="w-full h-[280px] sm:h-[350px] md:h-[400px] lg:h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
               />
+              {/* Subtle gradient overlay on hover */}
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
             <div className={`hidden sm:block absolute -bottom-6 -right-6 w-24 md:w-32 h-24 md:h-32 rounded-2xl bg-accent/20 -z-10 ${isVisible ? "animate-float" : ""}`} />
             <div className={`hidden sm:block absolute -top-6 -left-6 w-16 md:w-24 h-16 md:h-24 rounded-full bg-primary/10 -z-10 ${isVisible ? "animate-float" : ""}`} style={{ animationDelay: "1s" }} />
@@ -25,9 +30,10 @@ const AboutSection = () => {
             <span className="text-xs sm:text-sm font-body font-bold tracking-widest text-accent uppercase mb-2 block">
               Quem somos
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-heading font-bold text-foreground mb-4 sm:mb-6">
+            <h2 className={`text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-heading font-bold text-foreground mb-2 line-grow ${isVisible ? "visible" : ""}`}>
               Nossa história
             </h2>
+            <div className="mb-4 sm:mb-6" />
             <p className="text-sm sm:text-base text-muted-foreground font-body leading-relaxed mb-3 sm:mb-4">
               A Rafaela e Marcos Cosméticos nasceu há 10 anos, a partir de um sonho e da vontade de fazer a diferença no mercado da beleza profissional.
             </p>
@@ -39,12 +45,12 @@ const AboutSection = () => {
             </p>
             <div ref={statsRef} className="flex items-center gap-6 sm:gap-8">
               <div className={`transition-all duration-700 ${statsVisible ? "opacity-100 scale-100" : "opacity-0 scale-75"}`}>
-                <p className="text-2xl sm:text-3xl font-heading font-bold text-primary">10+</p>
+                <p className="text-2xl sm:text-3xl font-heading font-bold text-gradient-gold">{years}</p>
                 <p className="text-xs sm:text-sm text-muted-foreground font-body">Anos de experiência</p>
               </div>
-              <div className="w-px h-10 sm:h-12 bg-border" />
+              <div className="w-px h-10 sm:h-12 bg-gradient-to-b from-transparent via-border to-transparent" />
               <div className={`transition-all duration-700 delay-200 ${statsVisible ? "opacity-100 scale-100" : "opacity-0 scale-75"}`}>
-                <p className="text-2xl sm:text-3xl font-heading font-bold text-primary">100%</p>
+                <p className="text-2xl sm:text-3xl font-heading font-bold text-gradient-gold">{focus}</p>
                 <p className="text-xs sm:text-sm text-muted-foreground font-body">Foco profissional</p>
               </div>
             </div>

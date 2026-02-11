@@ -6,6 +6,7 @@ import ProductsSection from "@/components/ProductsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import SectionDivider from "@/components/SectionDivider";
 
 const Index = () => {
   return (
@@ -14,8 +15,11 @@ const Index = () => {
       <main>
         <HeroSection />
         <AboutSection />
+        <SectionDivider variant="wave" />
         <ValuesSection />
+        <SectionDivider variant="curve" flip />
         <ProductsSection />
+        <SectionDivider variant="angle" />
         <ContactSection />
       </main>
       <Footer />
