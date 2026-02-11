@@ -1,7 +1,52 @@
 import { Mail, MapPin, Clock, Instagram } from "lucide-react";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import contactBg from "@/assets/contact-bg.jpg";
 
+const contactCards = [
+  {
+    icon: MapPin,
+    title: "Endereço",
+    content: <p className="text-sm text-muted-foreground font-body">Rua Joaquim Batista de Oliveira, 126</p>,
+  },
+  {
+    icon: Mail,
+    title: "E-mail",
+    content: (
+      <a href="mailto:rafaelamoura2810@hotmail.com" className="text-sm text-primary font-body hover:underline break-all">
+        rafaelamoura2810@hotmail.com
+      </a>
+    ),
+  },
+  {
+    icon: Clock,
+    title: "Horário",
+    content: (
+      <p className="text-sm text-muted-foreground font-body">
+        Seg a Sex: 08h às 18h<br />
+        Sábado: 08h às 18h
+      </p>
+    ),
+  },
+  {
+    icon: Instagram,
+    title: "Instagram",
+    content: (
+      <a
+        href="https://instagram.com/rafaelaemarcoscosmeticos"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-sm text-primary font-body hover:underline"
+      >
+        @rafaelaemarcoscosmeticos
+      </a>
+    ),
+  },
+];
+
 const ContactSection = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollReveal({ threshold: 0.1 });
+
   return (
     <section id="contato" className="relative py-20 md:py-28">
       <div
@@ -11,7 +56,7 @@ const ContactSection = () => {
         <div className="absolute inset-0 bg-foreground/80" />
       </div>
       <div className="relative z-10 container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div ref={headerRef} className={`text-center mb-16 transition-all duration-800 ${headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <span className="text-sm font-body font-bold tracking-widest text-accent uppercase mb-2 block">
             Fale conosco
           </span>
@@ -23,52 +68,20 @@ const ContactSection = () => {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-          <div className="bg-background rounded-2xl p-6 text-center shadow-elegant border border-border">
-            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-              <MapPin className="w-5 h-5 text-primary" />
-            </div>
-            <h3 className="font-heading font-semibold text-foreground mb-2">Endereço</h3>
-            <p className="text-sm text-muted-foreground font-body">
-              Rua Joaquim Batista de Oliveira, 126
-            </p>
-          </div>
-
-          <div className="bg-background rounded-2xl p-6 text-center shadow-elegant border border-border">
-            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-              <Mail className="w-5 h-5 text-primary" />
-            </div>
-            <h3 className="font-heading font-semibold text-foreground mb-2">E-mail</h3>
-            <a href="mailto:rafaelamoura2810@hotmail.com" className="text-sm text-primary font-body hover:underline break-all">
-              rafaelamoura2810@hotmail.com
-            </a>
-          </div>
-
-          <div className="bg-background rounded-2xl p-6 text-center shadow-elegant border border-border">
-            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-              <Clock className="w-5 h-5 text-primary" />
-            </div>
-            <h3 className="font-heading font-semibold text-foreground mb-2">Horário</h3>
-            <p className="text-sm text-muted-foreground font-body">
-              Seg a Sex: 08h às 18h<br />
-              Sábado: 08h às 18h
-            </p>
-          </div>
-
-          <div className="bg-background rounded-2xl p-6 text-center shadow-elegant border border-border">
-            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-              <Instagram className="w-5 h-5 text-primary" />
-            </div>
-            <h3 className="font-heading font-semibold text-foreground mb-2">Instagram</h3>
-            <a
-              href="https://instagram.com/rafaelaemarcoscosmeticos"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-primary font-body hover:underline"
+        <div ref={cardsRef} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+          {contactCards.map((card, i) => (
+            <div
+              key={card.title}
+              className={`bg-background rounded-2xl p-6 text-center shadow-elegant border border-border hover:-translate-y-2 hover:shadow-xl transition-all duration-500 group ${cardsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+              style={{ transitionDelay: cardsVisible ? `${i * 120}ms` : "0ms" }}
             >
-              @rafaelaemarcoscosmeticos
-            </a>
-          </div>
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
+                <card.icon className="w-5 h-5 text-primary" />
+              </div>
+              <h3 className="font-heading font-semibold text-foreground mb-2">{card.title}</h3>
+              {card.content}
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -8,10 +8,10 @@ const HeroSection = () => {
   return (
     <section
       id="inicio"
-      className="relative min-h-[90vh] flex items-center justify-center"
+      className="relative min-h-[90vh] flex items-center justify-center overflow-hidden"
     >
       <div
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-cover bg-center scale-105 animate-[scale-up_1.5s_ease-out_forwards]"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
         <div className="absolute inset-0 bg-hero-overlay" />
@@ -30,7 +30,7 @@ const HeroSection = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
           <button
             onClick={() => navigate("/vitrine")}
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accent-foreground font-body font-bold rounded-lg hover:bg-accent/90 transition-all duration-300 shadow-lg"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accent-foreground font-body font-bold rounded-lg hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg"
           >
             <ShoppingBag className="w-5 h-5" />
             Ver Vitrine
@@ -39,7 +39,7 @@ const HeroSection = () => {
             href="https://wa.me/5599999999999"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary-foreground/40 text-primary-foreground font-body font-bold rounded-lg hover:bg-primary-foreground/10 transition-all duration-300"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary-foreground/40 text-primary-foreground font-body font-bold rounded-lg hover:bg-primary-foreground/10 hover:scale-105 transition-all duration-300"
           >
             Fale conosco
           </a>
