@@ -1,4 +1,5 @@
 import { Target, Eye, Diamond, Handshake, BookOpen, Sparkles } from "lucide-react";
+import valuesBg from "@/assets/values-bg.jpg";
 
 const values = [
   { icon: Diamond, title: "Excelência sem negociação", desc: "Qualidade é o nosso padrão mínimo." },
@@ -11,16 +12,22 @@ const values = [
 
 const ValuesSection = () => {
   return (
-    <section id="valores" className="py-20 md:py-28 bg-section-cream">
-      <div className="container mx-auto px-4">
+    <section id="valores" className="relative py-20 md:py-28">
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${valuesBg})` }}
+      >
+        <div className="absolute inset-0 bg-foreground/85" />
+      </div>
+      <div className="relative z-10 container mx-auto px-4">
         <div className="text-center mb-16">
           <span className="text-sm font-body font-bold tracking-widest text-accent uppercase mb-2 block">
             Nossos pilares
           </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
             Missão, visão e valores
           </h2>
-          <p className="text-muted-foreground font-body max-w-2xl mx-auto">
+          <p className="text-primary-foreground/75 font-body max-w-2xl mx-auto">
             Fortalecemos o profissional cabeleireiro com produtos de alta performance, tecnologia e segurança.
           </p>
         </div>
