@@ -1,6 +1,10 @@
+import { useNavigate } from "react-router-dom";
+import { ShoppingBag } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
+  const navigate = useNavigate();
+
   return (
     <section
       id="inicio"
@@ -24,23 +28,20 @@ const HeroSection = () => {
           Produtos profissionais de alta performance para cabeleireiros que buscam excelência e resultados impecáveis.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
+          <button
+            onClick={() => navigate("/vitrine")}
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accent-foreground font-body font-bold rounded-lg hover:bg-accent/90 transition-all duration-300 shadow-lg"
+          >
+            <ShoppingBag className="w-5 h-5" />
+            Ver Vitrine
+          </button>
           <a
             href="https://wa.me/5599999999999"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accent-foreground font-body font-bold rounded-lg hover:bg-accent/90 transition-all duration-300 shadow-lg"
-          >
-            Fale conosco
-          </a>
-          <a
-            href="#sobre"
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector("#sobre")?.scrollIntoView({ behavior: "smooth" });
-            }}
             className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary-foreground/40 text-primary-foreground font-body font-bold rounded-lg hover:bg-primary-foreground/10 transition-all duration-300"
           >
-            Conheça nossa história
+            Fale conosco
           </a>
         </div>
       </div>
