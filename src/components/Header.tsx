@@ -2,12 +2,12 @@ import { useState, useEffect } from "react";
 import logo from "@/assets/logo.png";
 
 const navLinks = [
-  { href: "#inicio", label: "Início" },
-  { href: "#sobre", label: "Sobre" },
-  { href: "#valores", label: "Valores" },
-  { href: "#produtos", label: "Produtos" },
-  { href: "#contato", label: "Contato" },
-];
+{ href: "#inicio", label: "Início" },
+{ href: "#sobre", label: "Sobre" },
+{ href: "#valores", label: "Valores" },
+{ href: "#produtos", label: "Produtos" },
+{ href: "#contato", label: "Contato" }];
+
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -28,33 +28,33 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-background shadow-elegant`}
-    >
+      className={`fixed top-0 left-0 right-0 z-50 bg-background shadow-elegant`}>
+
       <div className="container mx-auto flex items-center justify-between py-3 px-4">
         <a href="#inicio" onClick={(e) => handleClick(e, "#inicio")}>
-          <img src={logo} alt="Rafaela e Marcos Cosméticos" className="h-14 md:h-16" />
+          <img src={logo} alt="Rafaela e Marcos Cosméticos" className="h-20 md:h-16" />
         </a>
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8" aria-label="Menu principal">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleClick(e, link.href)}
-              className="text-sm font-body font-medium tracking-wide transition-colors text-foreground hover:text-primary"
-            >
+          {navLinks.map((link) =>
+          <a
+            key={link.href}
+            href={link.href}
+            onClick={(e) => handleClick(e, link.href)}
+            className="text-sm font-body font-medium tracking-wide transition-colors text-foreground hover:text-primary">
+
               {link.label}
             </a>
-          ))}
+          )}
         </nav>
 
         {/* Mobile toggle */}
         <button
           className="md:hidden flex flex-col gap-1.5 p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Abrir menu"
-        >
+          aria-label="Abrir menu">
+
           <span className={`block w-6 h-0.5 bg-foreground transition-transform ${mobileOpen ? "rotate-45 translate-y-2" : ""}`} />
           <span className={`block w-6 h-0.5 bg-foreground transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
           <span className={`block w-6 h-0.5 bg-foreground transition-transform ${mobileOpen ? "-rotate-45 -translate-y-2" : ""}`} />
@@ -62,22 +62,22 @@ const Header = () => {
       </div>
 
       {/* Mobile nav */}
-      {mobileOpen && (
-        <nav className="md:hidden bg-background/98 backdrop-blur-md border-t border-border px-4 pb-6 pt-2" aria-label="Menu principal mobile">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleClick(e, link.href)}
-              className="block py-3 text-foreground hover:text-primary font-medium transition-colors"
-            >
+      {mobileOpen &&
+      <nav className="md:hidden bg-background/98 backdrop-blur-md border-t border-border px-4 pb-6 pt-2" aria-label="Menu principal mobile">
+          {navLinks.map((link) =>
+        <a
+          key={link.href}
+          href={link.href}
+          onClick={(e) => handleClick(e, link.href)}
+          className="block py-3 text-foreground hover:text-primary font-medium transition-colors">
+
               {link.label}
             </a>
-          ))}
+        )}
         </nav>
-      )}
-    </header>
-  );
+      }
+    </header>);
+
 };
 
 export default Header;
