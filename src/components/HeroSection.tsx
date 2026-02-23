@@ -1,39 +1,22 @@
-import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
-import heroBg1 from "@/assets/hero-bg-1.jpg";
-import heroBg2 from "@/assets/hero-bg-2.jpg";
+import heroBg from "@/assets/hero-bg-new.png";
 import FloatingParticles from "@/components/FloatingParticles";
-
-const heroImages = [heroBg1, heroBg2];
 
 const HeroSection = () => {
   const navigate = useNavigate();
-  const [currentImage, setCurrentImage] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % heroImages.length);
-    }, 5500);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <section
       id="inicio"
       className="relative min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center overflow-hidden"
     >
-      {heroImages.map((img, index) => (
-        <div
-          key={index}
-          className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1500 ease-in-out ${
-            index === currentImage ? "opacity-100 animate-slow-zoom" : "opacity-0"
-          }`}
-          style={{ backgroundImage: `url(${img})` }}
-        >
-          <div className="absolute inset-0 bg-hero-overlay" />
-        </div>
-      ))}
+      <div
+        className="absolute inset-0 bg-cover bg-center animate-slow-zoom"
+        style={{ backgroundImage: `url(${heroBg})` }}
+      >
+        <div className="absolute inset-0 bg-hero-overlay" />
+      </div>
 
       <FloatingParticles count={15} color="hsla(38, 75%, 52%, 0.6)" />
 
