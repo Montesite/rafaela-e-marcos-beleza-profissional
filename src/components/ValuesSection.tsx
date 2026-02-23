@@ -5,10 +5,10 @@ import valuesBg from "@/assets/values-bg.jpg";
 
 const values = [
   { icon: Diamond, title: "Excelência sem negociação", desc: "Qualidade é o nosso padrão mínimo." },
-  { icon: Target, title: "Resultado de verdade", desc: "Performance que o profissional sente na aplicação e vê no espelho." },
+  { icon: Target, title: "Resultado de verdade", desc: "Performance que o profissional sente na aplicação e se alegra com a satisfação do seu cliente." },
   { icon: Handshake, title: "Parceria estratégica", desc: "Crescemos junto com o salão." },
   { icon: BookOpen, title: "Autoridade técnica", desc: "Valorizamos conhecimento, estudo e evolução constante." },
-  { icon: Eye, title: "Compromisso com o profissional", desc: "Respeitamos o seu nome, sua marca e sua reputação." },
+  { icon: Eye, title: "Compromisso com o profissional", desc: "Incentivamos e valorizamos o nome do profissional da beleza." },
   { icon: Sparkles, title: "Inovação constante", desc: "Tendência, tecnologia e atualização contínua." },
 ];
 
@@ -59,7 +59,7 @@ const ValuesSection = () => {
             </div>
             <h3 className="text-lg sm:text-xl font-heading font-bold text-foreground mb-2 sm:mb-3">Visão</h3>
             <p className="text-sm sm:text-base text-muted-foreground font-body leading-relaxed">
-              Ser referência no mercado profissional de cosméticos capilares, reconhecida pela qualidade, credibilidade e parceria verdadeira com cabeleireiros que buscam crescimento e destaque no mercado.
+              Ser referência no mercado do profissional da beleza, levando os melhores cosméticos capilares, equipamentos e acessórios, sendo reconhecidos pela qualidade e credibilidade e parcerias verdadeiras com os profissionais que buscam crescimento e destaque do mercado.
             </p>
           </div>
         </div>
