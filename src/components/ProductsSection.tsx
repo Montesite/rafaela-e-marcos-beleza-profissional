@@ -7,7 +7,7 @@ const categories = [
   {
     icon: SprayCan,
     title: "Produtos capilares",
-    desc: "Shampoos, condicionadores, tratamentos, máscaras e finalizadores de alta performance para resultados profissionais.",
+    desc: "Produtos profissionais e tratamentos, S.O.S, reconstrutores, lavatório, coloração, produtos terapêuticos e linhas home care.",
   },
   {
     icon: Scissors,
@@ -40,7 +40,7 @@ const ProductsSection = () => {
             </h2>
             <div className="mb-4 sm:mb-6" />
             <p className={`text-sm sm:text-base text-muted-foreground font-body leading-relaxed mb-6 sm:mb-8 transition-all duration-700 delay-200 ${contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
-              Trabalhamos com produtos físicos de beleza na área capilar, equipamentos e acessórios para salões de beleza e barbearias. Tudo selecionado com rigor para garantir a melhor performance.
+              Trabalhamos com produtos profissionais da área da beleza na área capilar, equipamentos e acessórios para salões de beleza e barbearias. Tudo selecionado com rigor para garantir a melhor performance.
             </p>
             <div className="space-y-4 sm:space-y-6">
               {categories.map((cat, i) => (

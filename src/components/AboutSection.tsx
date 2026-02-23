@@ -1,12 +1,24 @@
+import { useState, useEffect } from "react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { useCountUp } from "@/hooks/use-count-up";
-import aboutImg from "@/assets/about-img.jpg";
+import aboutImg1 from "@/assets/about-img-1.jpg";
+import aboutImg2 from "@/assets/about-img-2.jpg";
+
+const aboutImages = [aboutImg1, aboutImg2];
 
 const AboutSection = () => {
   const { ref: sectionRef, isVisible } = useScrollReveal();
   const { ref: statsRef, isVisible: statsVisible } = useScrollReveal({ threshold: 0.3 });
   const years = useCountUp(10, statsVisible, 1500, "+");
   const focus = useCountUp(100, statsVisible, 2000, "%");
+  const [currentImage, setCurrentImage] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % aboutImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section id="sobre" className="py-14 sm:py-16 md:py-20 lg:py-28 bg-background">
@@ -14,12 +26,16 @@ const AboutSection = () => {
         <div className="grid md:grid-cols-2 gap-8 sm:gap-10 md:gap-12 lg:gap-20 items-center">
           <div className={`relative transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
             <div className="overflow-hidden rounded-xl sm:rounded-2xl shadow-elegant group relative">
-              <img
-                src={aboutImg}
-                alt="Profissional em salão de beleza utilizando produtos Rafaela e Marcos Cosméticos"
-                className="w-full h-[280px] sm:h-[350px] md:h-[400px] lg:h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              {/* Subtle gradient overlay on hover */}
+              {aboutImages.map((img, index) => (
+                <img
+                  key={index}
+                  src={img}
+                  alt="Rafaela e Marcos - fundadores da Rafaela e Marcos Cosméticos"
+                  className={`w-full h-[280px] sm:h-[350px] md:h-[400px] lg:h-[500px] object-cover transition-all duration-1000 ${
+                    index === currentImage ? "opacity-100" : "opacity-0 absolute inset-0"
+                  }`}
+                />
+              ))}
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
             <div className={`hidden sm:block absolute -bottom-6 -right-6 w-24 md:w-32 h-24 md:h-32 rounded-2xl bg-accent/20 -z-10 ${isVisible ? "animate-float" : ""}`} />

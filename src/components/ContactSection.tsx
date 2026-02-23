@@ -1,14 +1,9 @@
-import { Mail, MapPin, Clock, Instagram } from "lucide-react";
+import { Mail, Clock, Instagram } from "lucide-react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import FloatingParticles from "@/components/FloatingParticles";
 import contactBg from "@/assets/contact-bg.jpg";
 
 const contactCards = [
-  {
-    icon: MapPin,
-    title: "Endereço",
-    content: <p className="text-xs sm:text-sm text-muted-foreground font-body">Rua Joaquim Batista de Oliveira, 126</p>,
-  },
   {
     icon: Mail,
     title: "E-mail",
@@ -24,7 +19,7 @@ const contactCards = [
     content: (
       <p className="text-xs sm:text-sm text-muted-foreground font-body">
         Seg a Sex: 08h às 18h<br />
-        Sábado: 08h às 18h
+        Sábado: 08h às 13h
       </p>
     ),
   },
@@ -69,11 +64,11 @@ const ContactSection = () => {
           </h2>
           <div className="mb-3 sm:mb-4" />
           <p className="text-sm sm:text-base text-primary-foreground/75 font-body max-w-xl mx-auto">
-            Estamos prontos para atender você e oferecer os melhores produtos para o seu salão.
+            Estamos prontos para atender você e oferecer os melhores produtos para o seu salão. Trabalhamos com agendamento de visitas ou levamos o produto até você.
           </p>
         </div>
 
-        <div ref={cardsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto">
+        <div ref={cardsRef} className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-6 max-w-4xl mx-auto">
           {contactCards.map((card, i) => (
             <div
               key={card.title}
