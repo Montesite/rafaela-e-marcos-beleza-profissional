@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import productsImg from "@/assets/products-img.jpg";
+import productsImg from "@/assets/hero-bg-new.png";
 import { Scissors, SprayCan, Palette, ShoppingBag, ExternalLink } from "lucide-react";
 
 const categories = [
