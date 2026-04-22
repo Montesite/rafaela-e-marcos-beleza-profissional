@@ -55,7 +55,7 @@ const HeroSection = () => {
             Ver Vitrine
           </button>
           <a
-            href="https://wa.me/5599999999999"
+            href="https://wa.me/5581994211181"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border-2 border-primary-foreground/40 text-primary-foreground font-body font-bold rounded-lg hover:bg-primary-foreground/10 hover:scale-105 hover:border-primary-foreground/70 transition-all duration-300 text-sm sm:text-base glass-card"
